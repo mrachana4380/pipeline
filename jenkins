@@ -1,0 +1,34 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building project...'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing project...'
+            }
+        }
+    }
+
+    post {
+        success {
+            slackSend(
+                channel: '#jenkins-builds',
+                message: 'Build Successful!'
+            )
+        }
+
+        failure {
+            slackSend(
+                channel: '#jenkins-builds',
+                message: 'Build Failed!'
+            )
+        }
+    }
+}
+
